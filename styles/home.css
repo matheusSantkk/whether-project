@@ -1,0 +1,628 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0B131E;
+    color: #EEF3FB;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.aside-container {
+    position: fixed;
+    z-index: 2;
+    top: 27px;
+    bottom: 20px;
+    left: 28px;
+    width: 66px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 18px;
+    background: #202B3B;
+}
+
+.aside-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #858E9D;
+    font: 500 11px 'Rubik', sans-serif;
+}
+
+.brand {
+    height: 75px;
+    justify-content: center;
+}
+
+.brand img {
+    width: 28px;
+}
+
+.aside-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.aside-nav .aside-item img,
+.aside-settings svg {
+    width: 19px;
+    height: 19px;
+}
+
+.aside-text {
+    margin-top: 5px;
+}
+
+.aside-item.active {
+    color: #DCE2EA;
+}
+
+.aside-settings {
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.aside-settings svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Main layout */
+.dashboard {
+    width: calc(100% - 130px);
+    height: 100vh;
+    min-height: 640px;
+    margin-left: 110px;
+    padding: 27px 24px 20px 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+    gap: 17px;
+    align-items: stretch;
+}
+
+.weather-column {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: grid;
+    grid-template-rows:
+        34px
+        minmax(166px, 1fr)
+        minmax(170px, 1fr)
+        minmax(182px, 1fr);
+    gap: 14px;
+}
+
+.search-box {
+    display: block;
+    min-width: 0;
+}
+
+.search-box input {
+    display: block;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 9px;
+    outline: none;
+    background: #202B3B;
+    color: #E8EDF7;
+    font: 400 11px 'Rubik', sans-serif;
+}
+
+.search-box input::placeholder {
+    color: #A0A7B3;
+}
+
+.current-card,
+.forecast-card,
+.conditions-card,
+.week-card {
+    min-width: 0;
+    border-radius: 18px;
+    background: #202B3B;
+}
+
+/* Current weather */
+.current-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 10% 14px 6%;
+}
+
+.current-info h1 {
+    color: #F7F9FD;
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.current-info p {
+    margin-top: 7px;
+    color: #A4AAB6;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.current-info strong {
+    display: block;
+    margin-top: 36px;
+    color: #EEF3FB;
+    font-size: 44px;
+    line-height: 1;
+}
+
+.current-weather-icon {
+    width: clamp(90px, 12vw, 120px);
+    height: clamp(90px, 12vw, 120px);
+    flex: 0 0 auto;
+}
+
+/* Hourly forecast */
+.forecast-card {
+    padding: 20px 20px 14px;
+}
+
+.forecast-card h2,
+.conditions-header h2,
+.week-card h2 {
+    color: #A3AAB7;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .15px;
+}
+
+.hourly-list {
+    height: 112px;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.hour-item {
+    min-width: 0;
+    display: grid;
+    grid-template-rows: 20px 58px 28px;
+    justify-items: center;
+    border-right: 1px solid rgba(159, 169, 184, .16);
+}
+
+.hour-item:last-child {
+    border-right: 0;
+}
+
+.hour-item time {
+    color: #A6ADB9;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.hour-item img {
+    width: 44px;
+    height: 44px;
+    align-self: center;
+}
+
+.hour-item strong {
+    align-self: end;
+    color: #EEF3FB;
+    font-size: 18px;
+}
+
+/* Air conditions */
+.conditions-card {
+    padding: 16px 20px;
+}
+
+.conditions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.conditions-header button {
+    height: 22px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 12px;
+    background: #2799E7;
+    color: #fff;
+    font: 600 10px 'Rubik', sans-serif;
+    cursor: pointer;
+}
+
+.conditions-grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+}
+
+.condition {
+    min-width: 0;
+}
+
+.condition-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #A2AABD;
+    font-size: 14px;
+}
+
+.condition-label svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: #A2AABD;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.condition strong {
+    display: block;
+    margin: 3px 0 0 25px;
+    color: #EEF3FB;
+    font-size: 22px;
+}
+
+.week-card {
+    margin-top: 51px;
+    height: calc(100% - 51px);
+    padding: 20px 24px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.week-list {
+    margin-top: 5px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.day-row {
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(36px, 1fr) 48px minmax(62px, 1.5fr) auto;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid rgba(159, 169, 184, .16);
+}
+
+.day-row:last-child {
+    border-bottom: 0;
+}
+
+.day-row span {
+    color: #A5ACB8;
+    font-size: 12px;
+}
+
+.day-row img {
+    width: 42px;
+    height: 42px;
+}
+
+.day-row strong,
+.day-row b {
+    color: #EEF3FB;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.day-row b {
+    justify-self: end;
+}
+
+.day-row b i {
+    color: #A5ACB8;
+    font-style: normal;
+}
+
+@media (max-width: 780px) {
+    .aside-container {
+        width: 58px;
+        left: 14px;
+    }
+
+    .dashboard {
+        width: calc(100% - 100px);
+        height: auto;
+        min-height: 100vh;
+        margin-left: 86px;
+        padding-right: 16px;
+        grid-template-rows: auto;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .weather-column {
+        height: auto;
+        grid-template-rows: 34px 166px 170px 182px;
+    }
+
+    .week-card {
+        margin-top: 0;
+        height: auto;
+    }
+
+    .week-list {
+        flex: initial;
+    }
+
+    .day-row {
+        min-height: 65px;
+        flex: 0 0 65px;
+    }
+}
+
+@media (max-width: 560px) {
+    .aside-container {
+        width: 54px;
+        top: 12px;
+        left: 10px;
+        bottom: 12px;
+        border-radius: 18px;
+    }
+
+    .dashboard {
+        width: calc(100% - 78px);
+        margin-left: 72px;
+        padding: 16px 10px 20px 0;
+    }
+
+    .weather-column {
+        grid-template-rows: 34px 150px auto auto;
+        gap: 12px;
+    }
+
+    .current-card {
+        padding-right: 7%;
+    }
+
+    .current-info strong {
+        margin-top: 27px;
+        font-size: 38px;
+    }
+
+    .forecast-card {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .forecast-card::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hourly-list {
+        min-width: 480px;
+    }
+
+    .conditions-card {
+        min-height: 182px;
+        padding: 16px 12px;
+    }
+
+    .conditions-grid {
+        column-gap: 8px;
+    }
+
+    .condition-label {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .condition strong {
+        font-size: 19px;
+    }
+
+    .week-card {
+        padding: 18px 14px 10px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .aside-container {
+        top: 36px;
+        bottom: 28px;
+        left: 36px;
+        width: 80px;
+        border-radius: 22px;
+    }
+
+    .aside-item {
+        font-size: 13px;
+    }
+
+    .brand {
+        height: 92px;
+    }
+
+    .brand img {
+        width: 36px;
+    }
+
+    .aside-nav {
+        gap: 22px;
+    }
+
+    .aside-nav .aside-item img,
+    .aside-settings svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .aside-text {
+        margin-top: 7px;
+    }
+
+    .dashboard {
+        width: calc(100% - 175px);
+        margin-left: 140px;
+        padding: 36px 36px 28px 0;
+        grid-template-columns: minmax(0, 1.75fr) minmax(420px, 1fr);
+        gap: 24px;
+    }
+
+    .weather-column {
+        grid-template-rows:
+            48px
+            minmax(240px, 1fr)
+            minmax(245px, 1fr)
+            minmax(260px, 1fr);
+        gap: 18px;
+    }
+
+    .search-box input {
+        height: 48px;
+        padding: 0 16px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .current-card,
+    .forecast-card,
+    .conditions-card,
+    .week-card {
+        border-radius: 22px;
+    }
+
+    .current-card {
+        padding: 22px 10% 22px 6%;
+    }
+
+    .current-info h1 {
+        font-size: 38px;
+    }
+
+    .current-info p {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .current-info strong {
+        margin-top: 50px;
+        font-size: 60px;
+    }
+
+    .current-weather-icon {
+        width: clamp(150px, 11vw, 190px);
+        height: clamp(150px, 11vw, 190px);
+    }
+
+    .forecast-card {
+        padding: 28px 32px 24px;
+    }
+
+    .forecast-card h2,
+    .conditions-header h2,
+    .week-card h2 {
+        font-size: 14px;
+    }
+
+    .hourly-list {
+        height: 180px;
+        margin-top: 16px;
+    }
+
+    .hour-item {
+        grid-template-rows: 30px 100px 40px;
+    }
+
+    .hour-item time {
+        font-size: 15px;
+    }
+
+    .hour-item img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .hour-item strong {
+        font-size: 26px;
+    }
+
+    .conditions-card {
+        padding: 24px 32px;
+    }
+
+    .conditions-header button {
+        height: 30px;
+        padding: 0 16px;
+        font-size: 13px;
+    }
+
+    .conditions-grid {
+        margin-top: 18px;
+        row-gap: 22px;
+    }
+
+    .condition-label {
+        gap: 12px;
+        font-size: 19px;
+    }
+
+    .condition-label svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .condition strong {
+        margin: 4px 0 0 36px;
+        font-size: 32px;
+    }
+
+    .week-card {
+        margin-top: 66px;
+        height: calc(100% - 66px);
+        padding: 28px 32px 20px;
+    }
+
+    .week-list {
+        margin-top: 8px;
+    }
+
+    .day-row {
+        grid-template-columns: minmax(55px, 1fr) 64px minmax(90px, 1.5fr) auto;
+        gap: 8px;
+    }
+
+    .day-row span {
+        font-size: 16px;
+    }
+
+    .day-row img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .day-row strong,
+    .day-row b {
+        font-size: 16px;
+    }
+}

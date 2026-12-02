@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/map.css">
+    <title>Weather App | Map</title>
+</head>
+<body>
+    <div class="map-app">
+        <aside class="aside-container" aria-label="Main navigation">
+            <a class="aside-item brand" href="index.html" aria-label="Home">
+                <img src="assets/icons/umbrella.svg" alt="">
+            </a>
+            <nav class="aside-nav">
+                <a class="aside-item" href="index.html">
+                    <img src="assets/icons/cloud-sun.svg" alt="">
+                    <span class="aside-text">Weather</span>
+                </a>
+                <a class="aside-item" href="cities.html">
+                    <img src="assets/icons/logs.svg" alt="">
+                    <span class="aside-text">Cities</span>
+                </a>
+                <a class="aside-item active" href="map.html" aria-current="page">
+                    <img src="assets/icons/map.svg" alt="">
+                    <span class="aside-text">Map</span>
+                </a>
+                <button class="aside-item aside-settings" type="button" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h7m4 0h5M4 17h5m4 0h7M11 4v6m4 4v6M9 14v6M9 14h6v6H9z"/>
+                        <circle cx="13" cy="7" r="2"/>
+                        <circle cx="7" cy="17" r="2"/>
+                    </svg>
+                    <span class="aside-text">Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="map-dashboard">
+            <section class="map-column" aria-label="Weather map">
+                <label class="map-search">
+                    <input type="search" value="Spain" aria-label="Search for a location">
+                </label>
+
+                <div class="weather-map">
+                    <iframe
+                        title="Live weather map for Spain"
+                        src="https://embed.windy.com/embed2.html?lat=40.4&amp;lon=-3.7&amp;detailLat=40.4&amp;detailLon=-3.7&amp;width=650&amp;height=545&amp;zoom=5&amp;level=surface&amp;overlay=rain&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=true&amp;calendar=now&amp;pressure=true&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C"
+                        loading="lazy"
+                        referrerpolicy="no-referrer">
+                    </iframe>
+
+                    <article class="map-weather-marker marker-bilbao">
+                        <h2>Bilbao</h2>
+                        <img src="assets/icons/rain.svg" alt="">
+                        <strong>27°</strong>
+                    </article>
+                    <article class="map-weather-marker marker-barcelona">
+                        <h2>Barcelona</h2>
+                        <img src="assets/icons/clear-day.svg" alt="">
+                        <strong>27°</strong>
+                    </article>
+                    <article class="map-weather-marker marker-madrid">
+                        <h2>Madrid</h2>
+                        <img src="assets/icons/clear-day.svg" alt="">
+                        <strong>31°</strong>
+                        <a href="cities.html">See detail</a>
+                    </article>
+                    <article class="map-weather-marker marker-malaga">
+                        <h2>Malaga</h2>
+                        <img src="assets/icons/partly-cloudy-day.svg" alt="">
+                        <strong>33°</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="map-city-list" aria-label="Weather in Spanish cities">
+                <article class="map-city-card">
+                    <img src="assets/icons/rain.svg" alt="">
+                    <div><h2>Bilbao</h2><time datetime="10:23">10:23</time></div>
+                    <strong>27°</strong>
+                </article>
+                <article class="map-city-card">
+                    <img src="assets/icons/clear-day.svg" alt="">
+                    <div><h2>Barcelona</h2><time datetime="10:23">10:23</time></div>
+                    <strong>29°</strong>
+                </article>
+                <article class="map-city-card">
+                    <img src="assets/icons/clear-day.svg" alt="">
+                    <div><h2>Madrid</h2><time datetime="10:23">10:23</time></div>
+                    <strong>31°</strong>
+                </article>
+                <article class="map-city-card">
+                    <img src="assets/icons/partly-cloudy-day.svg" alt="">
+                    <div><h2>Malaga</h2><time datetime="10:23">10:23</time></div>
+                    <strong>33°</strong>
+                </article>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

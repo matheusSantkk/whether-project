@@ -5,5 +5,13 @@
 }
 
 body {
-    background-color: #202B3B;
+    background-color: #0B131E;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: #6D7580;
 }

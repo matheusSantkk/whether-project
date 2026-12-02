@@ -1,32 +1,224 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- fonte rubik: valores 300 a 900 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="styles/global.css">
-    <link rel="stylesheet" href="/styles/aside.css">
+    <link rel="stylesheet" href="styles/home.css" />
     <title>Wheather App</title>
-</head>
-<body>
-    <aside class="aside-container"> 
-        <a href="index.html">
-            <img class="umbrella" src="assets/icons/umbrella.svg" alt="umbrella-svg">
+  </head>
+  <body>
+    <aside class="aside-container" aria-label="Navegacao principal">
+      <a class="aside-item brand" href="index.html" aria-label="Inicio">
+        <img src="assets/icons/umbrella.svg" alt="" />
+      </a>
+      <nav class="aside-nav">
+        <a class="aside-item active" href="index.html">
+          <img src="assets/icons/cloud-sun.svg" alt="" />
+          <span class="aside-text">Weather</span>
         </a>
-        <a href="index.html">
-            <img class="umbrella" src="assets/icons/cloud-sun.svg" alt="umbrella-svg">
+        <a class="aside-item" href="cities.html">
+          <img src="assets/icons/logs.svg" alt="" />
+          <span class="aside-text">Cities</span>
         </a>
-        <a href="cities.html">
-            <img class="cities" src="assets/icons/logs.svg" alt="umbrella-svg">
+        <a class="aside-item" href="map.html">
+          <img src="assets/icons/map.svg" alt="" />
+          <span class="aside-text">Map</span>
         </a>
-        <a href="cities.html">
-            <img class="maps" src="assets/icons/map.svg" alt="maps-svg">
-        </a>
+        <button
+          class="aside-item aside-settings"
+          type="button"
+          aria-label="Configuracoes"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h7m4 0h5M4 17h5m4 0h7M11 4v6m4 4v6M9 14v6M9 14h6v6H9z"
+            />
+            <circle cx="13" cy="7" r="2" />
+            <circle cx="7" cy="17" r="2" />
+          </svg>
+          <span class="aside-text">Settings</span>
+        </button>
+      </nav>
     </aside>
-</body>
+
+    <main class="dashboard">
+      <section class="weather-column">
+        <label class="search-box">
+          <input
+            type="search"
+            placeholder="Search for cities"
+            aria-label="Search for cities"
+          />
+        </label>
+
+        <article class="current-card">
+          <div class="current-info">
+            <h1>Madrid</h1>
+            <p>Chance of rain: 0%</p>
+            <strong>31°</strong>
+          </div>
+          <img
+            class="current-weather-icon"
+            src="assets/icons/clear-day.svg"
+            alt="Ensolarado"
+          />
+        </article>
+
+        <section class="forecast-card">
+          <h2>TODAY'S FORECAST</h2>
+          <div class="hourly-list">
+            <div class="hour-item">
+              <time>6:00 AM</time>
+              <img src="assets/icons/cloudy.svg" alt="Nublado" />
+              <strong>25°</strong>
+            </div>
+            <div class="hour-item">
+              <time>9:00 AM</time>
+              <img
+                src="assets/icons/partly-cloudy-day.svg"
+                alt="Parcialmente ensolarado"
+              />
+              <strong>28°</strong>
+            </div>
+            <div class="hour-item">
+              <time>12:00 PM</time>
+              <img src="assets/icons/clear-day.svg" alt="Ensolarado" />
+              <strong>33°</strong>
+            </div>
+            <div class="hour-item">
+              <time>3:00 PM</time>
+              <img src="assets/icons/clear-day.svg" alt="Ensolarado" />
+              <strong>34°</strong>
+            </div>
+            <div class="hour-item">
+              <time>6:00 PM</time>
+              <img src="assets/icons/clear-day.svg" alt="Ensolarado" />
+              <strong>32°</strong>
+            </div>
+            <div class="hour-item">
+              <time>9:00 PM</time>
+              <img
+                src="assets/icons/partly-cloudy-day.svg"
+                alt="Parcialmente ensolarado"
+              />
+              <strong>30°</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="conditions-card">
+          <header class="conditions-header">
+            <h2>AIR CONDITIONS</h2>
+            <button type="button">See more</button>
+          </header>
+          <div class="conditions-grid">
+            <div class="condition">
+              <div class="condition-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 14.5a4 4 0 1 1 8 0c0 3-4 5.5-4 5.5s-4-2.5-4-5.5Z"
+                  />
+                  <path d="M5 8h11.5a2.5 2.5 0 1 0-2.1-3.8M3 12h7" />
+                </svg>
+                <span>Real Feel</span>
+              </div>
+              <strong>30°</strong>
+            </div>
+            <div class="condition">
+              <div class="condition-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 8h10.5a2.5 2.5 0 1 0-2.2-3.7M3 12h16a3 3 0 1 1-2.7 4.3M3 16h7"
+                  />
+                </svg>
+                <span>Wind</span>
+              </div>
+              <strong>0.2 km/h</strong>
+            </div>
+            <div class="condition">
+              <div class="condition-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
+                  />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+                <span>Chance of rain</span>
+              </div>
+              <strong>0%</strong>
+            </div>
+            <div class="condition">
+              <div class="condition-label">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"
+                  />
+                </svg>
+                <span>UV Index</span>
+              </div>
+              <strong>3</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="week-card" aria-label="Previsao para 7 dias">
+        <h2>7-DAY FORECAST</h2>
+        <div class="week-list">
+          <div class="day-row">
+            <span>Today</span
+            ><img src="assets/icons/clear-day.svg" alt="Sunny" /><strong
+              >Sunny</strong
+            ><b>36° <i>/22°</i></b>
+          </div>
+          <div class="day-row">
+            <span>Tue</span
+            ><img src="assets/icons/clear-day.svg" alt="Sunny" /><strong
+              >Sunny</strong
+            ><b>37° <i>/21°</i></b>
+          </div>
+          <div class="day-row">
+            <span>Wed</span
+            ><img src="assets/icons/clear-day.svg" alt="Sunny" /><strong
+              >Sunny</strong
+            ><b>37° <i>/21°</i></b>
+          </div>
+          <div class="day-row">
+            <span>Thu</span
+            ><img src="assets/icons/cloudy.svg" alt="Cloudy" /><strong
+              >Cloudy</strong
+            ><b>37° <i>/21°</i></b>
+          </div>
+          <div class="day-row">
+            <span>Fri</span
+            ><img src="assets/icons/cloudy.svg" alt="Cloudy" /><strong
+              >Cloudy</strong
+            ><b>37° <i>/21°</i></b>
+          </div>
+          <div class="day-row">
+            <span>Sat</span
+            ><img src="assets/icons/rain.svg" alt="Rainy" /><strong
+              >Rainy</strong
+            ><b>37° <i>/21°</i></b>
+          </div>
+          <div class="day-row">
+            <span>Sun</span
+            ><img src="assets/icons/clear-day.svg" alt="Sunny" /><strong
+              >Sunny</strong
+            ><b>37° <i>/21°</i></b>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </body>
 </html>

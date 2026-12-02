@@ -1,20 +1,148 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <!-- fonte rubik: valores 300 a 900 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="styles/global.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="styles/cities.css">
+    <title>Weather App | Cities</title>
 </head>
 <body>
-    <aside class="aside-container"> 
+    <div class="cities-app">
+        <aside class="aside-container" aria-label="Main navigation">
+            <a class="aside-item brand" href="index.html" aria-label="Home">
+                <img src="assets/icons/umbrella.svg" alt="">
+            </a>
+            <nav class="aside-nav">
+                <a class="aside-item" href="index.html">
+                    <img src="assets/icons/cloud-sun.svg" alt="">
+                    <span class="aside-text">Weather</span>
+                </a>
+                <a class="aside-item active" href="cities.html" aria-current="page">
+                    <img src="assets/icons/logs.svg" alt="">
+                    <span class="aside-text">Cities</span>
+                </a>
+                <a class="aside-item" href="map.html">
+                    <img src="assets/icons/map.svg" alt="">
+                    <span class="aside-text">Map</span>
+                </a>
+                <button class="aside-item aside-settings" type="button" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h7m4 0h5M4 17h5m4 0h7M11 4v6m4 4v6M9 14v6M9 14h6v6H9z"/>
+                        <circle cx="13" cy="7" r="2"/>
+                        <circle cx="7" cy="17" r="2"/>
+                    </svg>
+                    <span class="aside-text">Settings</span>
+                </button>
+            </nav>
+        </aside>
 
-    </aside>
+        <main class="cities-dashboard">
+            <section class="cities-list-panel" aria-label="Saved cities">
+                <label class="city-search">
+                    <input type="search" placeholder="Search for cities" aria-label="Search for cities">
+                </label>
+
+                <div class="city-list">
+                    <article class="city-card is-selected" aria-current="true">
+                        <img src="assets/icons/clear-day.svg" alt="">
+                        <div class="city-summary">
+                            <h1>Madrid <span class="location-arrow" aria-label="Current location">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.2 2.8 9.4 17l-1.6-6.1-6-1.7z"/></svg>
+                            </span></h1>
+                            <time datetime="10:23">10:23</time>
+                        </div>
+                        <strong class="city-temperature">31°</strong>
+                    </article>
+
+                    <article class="city-card">
+                        <img src="assets/icons/rain.svg" alt="">
+                        <div class="city-summary">
+                            <h2>Vienna</h2>
+                            <time datetime="11:23">11:23</time>
+                        </div>
+                        <strong class="city-temperature">27°</strong>
+                    </article>
+
+                    <article class="city-card">
+                        <img src="assets/icons/clear-day.svg" alt="">
+                        <div class="city-summary">
+                            <h2>Madrid</h2>
+                            <time datetime="10:23">10:23</time>
+                        </div>
+                        <strong class="city-temperature">31°</strong>
+                    </article>
+
+                    <article class="city-card">
+                        <img src="assets/icons/rain.svg" alt="">
+                        <div class="city-summary">
+                            <h2>Athens</h2>
+                            <time datetime="12:23">12:23</time>
+                        </div>
+                        <strong class="city-temperature">33°</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="city-details" aria-label="Madrid weather details">
+                <header class="city-current">
+                    <div class="city-current-info">
+                        <h2>Madrid</h2>
+                        <p>Chance of rain: 0%</p>
+                        <strong>31°</strong>
+                    </div>
+                    <img src="assets/icons/clear-day.svg" alt="Sunny">
+                </header>
+
+                <section class="city-hourly" aria-labelledby="hourly-title">
+                    <h3 id="hourly-title">TODAY'S FORECAST</h3>
+                    <div class="city-hourly-grid">
+                        <div class="city-hour">
+                            <time>6:00 AM</time>
+                            <img src="assets/icons/cloudy.svg" alt="Cloudy">
+                            <strong>25°</strong>
+                        </div>
+                        <div class="city-hour">
+                            <time>9:00 AM</time>
+                            <img src="assets/icons/partly-cloudy-day.svg" alt="Partly cloudy">
+                            <strong>28°</strong>
+                        </div>
+                        <div class="city-hour">
+                            <time>12:00 PM</time>
+                            <img src="assets/icons/clear-day.svg" alt="Sunny">
+                            <strong>33°</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="city-three-day" aria-labelledby="three-day-title">
+                    <h3 id="three-day-title">3-DAY FORECAST</h3>
+                    <div class="city-day-list">
+                        <div class="city-day">
+                            <span>Today</span>
+                            <img src="assets/icons/clear-day.svg" alt="Sunny">
+                            <strong>Sunny</strong>
+                            <b>36° <i>/22°</i></b>
+                        </div>
+                        <div class="city-day">
+                            <span>Tue</span>
+                            <img src="assets/icons/clear-day.svg" alt="Sunny">
+                            <strong>Sunny</strong>
+                            <b>37° <i>/21°</i></b>
+                        </div>
+                        <div class="city-day">
+                            <span>Wed</span>
+                            <img src="assets/icons/clear-day.svg" alt="Sunny">
+                            <strong>Sunny</strong>
+                            <b>37° <i>/21°</i></b>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

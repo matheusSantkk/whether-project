@@ -1,0 +1,422 @@
+body {
+    background: #0B131E;
+}
+
+.map-app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: #0B131E;
+    color: #EEF3FB;
+}
+
+.aside-container {
+    position: fixed;
+    z-index: 3;
+    top: 15px;
+    bottom: 17px;
+    left: 40px;
+    width: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 17px;
+    background: #202B3B;
+}
+
+.aside-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #858E9D;
+    font: 500 11px 'Rubik', sans-serif;
+}
+
+.brand {
+    height: 75px;
+    justify-content: center;
+}
+
+.brand img {
+    width: 28px;
+}
+
+.aside-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.aside-nav .aside-item img,
+.aside-settings svg {
+    width: 19px;
+    height: 19px;
+}
+
+.aside-text {
+    margin-top: 5px;
+}
+
+.aside-item.active {
+    color: #DCE2EA;
+}
+
+.aside-settings {
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.aside-settings svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.map-dashboard {
+    width: calc(100% - 106px);
+    height: 100%;
+    margin-left: 106px;
+    padding: 15px 24px 18px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+    gap: 16px;
+}
+
+.map-column {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: 34px minmax(0, 1fr);
+    gap: 16px;
+}
+
+.map-search {
+    display: block;
+}
+
+.map-search input {
+    display: block;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 9px;
+    outline: none;
+    background: #202B3B;
+    color: #E8EDF7;
+    font: 400 11px 'Rubik', sans-serif;
+}
+
+.weather-map {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #8BCFEA;
+}
+
+.weather-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-weather-marker {
+    position: absolute;
+    z-index: 1;
+    width: 115px;
+    min-height: 117px;
+    padding: 12px 9px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 17px;
+    background: #202B3B;
+    color: #E6EAF0;
+    box-shadow: 0 4px 14px rgba(11, 19, 30, .18);
+}
+
+.map-weather-marker h2 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.map-weather-marker img {
+    width: 42px;
+    height: 42px;
+    margin-top: 8px;
+}
+
+.map-weather-marker strong {
+    margin-top: 3px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.map-weather-marker a {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid #A5ACB8;
+    border-radius: 15px;
+    color: #EEF3FB;
+    font-size: 10px;
+}
+
+.marker-bilbao {
+    top: 6%;
+    left: 24%;
+}
+
+.marker-barcelona {
+    top: 27%;
+    left: 68%;
+}
+
+.marker-madrid {
+    top: 42%;
+    left: 14%;
+}
+
+.marker-malaga {
+    bottom: 6%;
+    left: 34%;
+}
+
+.map-city-list {
+    min-width: 0;
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 11px;
+}
+
+.map-city-card {
+    min-width: 0;
+    height: 67px;
+    padding: 9px 20px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    border-radius: 16px;
+    background: #202B3B;
+}
+
+.map-city-card > img {
+    width: 40px;
+    height: 40px;
+}
+
+.map-city-card h2 {
+    color: #DCE2EA;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.map-city-card time {
+    display: block;
+    margin-top: 3px;
+    color: #A5ACB8;
+    font-size: 13px;
+}
+
+.map-city-card > strong {
+    color: #E0E5ED;
+    font-size: 28px;
+    font-weight: 400;
+}
+
+@media (max-width: 900px) {
+    .map-app {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .aside-container {
+        left: 24px;
+        width: 58px;
+    }
+
+    .map-dashboard {
+        width: calc(100% - 90px);
+        height: auto;
+        min-height: 100vh;
+        margin-left: 90px;
+        padding-right: 16px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(500px, 65vh) auto;
+        gap: 16px;
+    }
+
+    .map-city-list {
+        margin-top: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .map-app {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .aside-container {
+        top: 12px;
+        bottom: 12px;
+        left: 10px;
+        width: 54px;
+        border-radius: 18px;
+    }
+
+    .map-dashboard {
+        width: calc(100% - 72px);
+        height: auto;
+        min-height: 100%;
+        margin-left: 72px;
+        padding: 16px 10px 20px 0;
+        grid-template-rows: 60vh auto;
+    }
+
+    .map-city-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .map-weather-marker {
+        transform: scale(.78);
+        transform-origin: top left;
+    }
+}
+
+@media (min-width: 1440px) {
+    .aside-container {
+        top: 36px;
+        bottom: 28px;
+        left: 48px;
+        width: 80px;
+        border-radius: 22px;
+    }
+
+    .aside-item {
+        font-size: 13px;
+    }
+
+    .brand {
+        height: 92px;
+    }
+
+    .brand img {
+        width: 36px;
+    }
+
+    .aside-nav {
+        gap: 22px;
+    }
+
+    .aside-nav .aside-item img,
+    .aside-settings svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .aside-text {
+        margin-top: 7px;
+    }
+
+    .map-dashboard {
+        width: calc(100% - 160px);
+        margin-left: 140px;
+        padding: 24px 36px 28px 0;
+        grid-template-columns: minmax(0, 1.8fr) minmax(440px, 1fr);
+        gap: 24px;
+    }
+
+    .map-column {
+        grid-template-rows: 48px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .map-search input {
+        height: 48px;
+        padding: 0 16px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .weather-map {
+        border-radius: 18px;
+    }
+
+    .map-weather-marker {
+        width: 150px;
+        min-height: 150px;
+        padding: 16px 12px 14px;
+        border-radius: 22px;
+    }
+
+    .map-weather-marker h2 {
+        font-size: 19px;
+    }
+
+    .map-weather-marker img {
+        width: 56px;
+        height: 56px;
+        margin-top: 10px;
+    }
+
+    .map-weather-marker strong {
+        margin-top: 4px;
+        font-size: 21px;
+    }
+
+    .map-weather-marker a {
+        margin-top: 12px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .map-city-list {
+        margin-top: 72px;
+        gap: 18px;
+    }
+
+    .map-city-card {
+        height: 115px;
+        padding: 16px 32px;
+        grid-template-columns: 68px minmax(0, 1fr) auto;
+        gap: 24px;
+        border-radius: 21px;
+    }
+
+    .map-city-card > img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .map-city-card h2 {
+        font-size: 26px;
+    }
+
+    .map-city-card time {
+        margin-top: 6px;
+        font-size: 19px;
+    }
+
+    .map-city-card > strong {
+        font-size: 42px;
+    }
+}
